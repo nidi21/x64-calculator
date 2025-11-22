@@ -120,13 +120,17 @@ sub:
 multiply:
     imul rax, rbx ; multiply rax with rbx
     jmp result
-
-
 division: ; check if rbx or rbx is 0
     cmp rax, 0
     jz division_error
     cmp rbx, 0
     jz division_error
+
+    mov rcx, rax ; save second number in rcx
+    mov rax, rbx ; save first number in rax 
+    cqo ; sign extend rax into rdx:rax                
+    idiv rcx 
+
     jmp result
 division_error:
 
